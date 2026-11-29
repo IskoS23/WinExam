@@ -5,7 +5,7 @@
 
 ## 1. Mission du projet
 
-WinExam est un tuteur de révision sur WhatsApp, basé sur l'IA, destiné au départ aux élèves de **Terminale D en Côte d'Ivoire**, pour les **mathématiques**.
+WinExam est un tuteur de révision sur Telegram, basé sur l'IA, destiné au départ aux élèves de **Terminale D en Côte d'Ivoire**, pour les **mathématiques**.
 
 Sa mission est d'aider l'élève à comprendre une méthode et à progresser. WinExam ne doit pas simplement fournir une réponse à recopier : il guide l'élève étape par étape, vérifie les calculs importants et propose des exercices.
 
@@ -67,7 +67,7 @@ Respecter l'architecture déjà définie dans le plan de code. Ne pas déplacer 
 ### Bot Node.js
 
 Le bot gère notamment :
-- le démarrage et la connexion WhatsApp ;
+- le démarrage et la connexion à l'API Bot de Telegram ;
 - la réception et l'envoi des messages, images et boutons ;
 - le routage des demandes : accueil, diagnostic, explication, exercice, bulletin et erreur ;
 - les quotas ;
@@ -86,11 +86,26 @@ Le plan de code prévoit des outils Python pour :
 
 Garder une séparation claire : le bot orchestre la conversation et les services ; les outils de calcul réalisent les opérations spécialisées.
 
+### Décisions techniques récentes
+
+Ces décisions de l'utilisateur prévalent sur les documents plus anciens. Si un document mentionne encore une option écartée, appliquer la décision ci-dessous et signaler le passage à mettre à jour.
+
+- **Canal : Telegram** (API Bot officielle) à la place de WhatsApp. Les mentions de WhatsApp dans le cahier des charges ou le plan de code sont dépassées.
+- **Base de données : Supabase (PostgreSQL)**, avec des migrations SQL appliquées par terminal via la CLI Supabase. Les mentions de Firestore sont des exemples dépassés.
+
+### Base de données et migrations
+
+- Les migrations SQL sont versionnées dans `supabase/migrations/`, dans Git.
+- Une migration par changement, créée avec `supabase migration new <nom>`. Ne jamais modifier une migration déjà appliquée : en créer une nouvelle.
+- Activer la sécurité au niveau des lignes (RLS) sur toutes les tables, sans politique publique. Seul le serveur accède à la base, avec la clé secrète en variable d'environnement.
+- Identifier l'élève par son identifiant Telegram interne. Ne pas stocker de nom, pseudo ou numéro de téléphone sans décision explicite.
+- Annoncer chaque migration avant de l'appliquer et vérifier le résultat après `db push`.
+
 ### Points techniques non figés
 
 Les documents laissent certains choix ouverts ou présentent des options différentes :
 - le cahier des charges évoque Node.js pour l'ensemble, tandis que le plan de code prévoit Node.js pour le bot et Python pour les outils ;
-- la base de données est évoquée comme Supabase ou une solution côté serveur dans le plan, et Firestore comme exemple dans le cahier des charges ;
+- la bibliothèque Telegram à utiliser pour Node.js (à proposer puis faire valider avant installation) ;
 - l'environnement d'hébergement et le fournisseur de modèle doivent respecter le budget et les limites du prototype.
 
 Ne tranche pas ces choix de toi-même. N'introduis pas une nouvelle technologie pour remplacer une option existante sans demande explicite.
@@ -110,7 +125,7 @@ Le comportement de WinExam doit respecter les règles suivantes :
 9. Choisir les méthodes à partir de la bibliothèque pédagogique et du programme de Terminale D.
 10. Si aucune méthode de la bibliothèque ne correspond, le dire clairement au lieu d'inventer une méthode présentée comme officielle.
 
-Les messages WhatsApp doivent rester courts : **8 lignes maximum**, une idée à la fois. Utiliser les notations mathématiques en texte simple (par exemple `x²`, `√`, `∞`, `≤`, `→`) et ne pas utiliser de LaTeX dans les messages ordinaires.
+Les messages Telegram doivent rester courts : **8 lignes maximum**, une idée à la fois. Utiliser les notations mathématiques en texte simple (par exemple `x²`, `√`, `∞`, `≤`, `→`) et ne pas utiliser de LaTeX dans les messages ordinaires.
 
 ## 7. Périmètre des réponses et comportement hors sujet
 
@@ -180,14 +195,15 @@ Toute évolution du contrat JSON doit être coordonnée entre le prompt, le code
 
 Si la définition exacte d'une « question » ou le traitement du diagnostic par le quota n'est pas précisé dans les décisions à jour, ne pas inventer la règle : isoler ce point et demander une décision.
 
-## 12. WhatsApp et environnement
+## 12. Telegram et environnement
 
-- Le prototype peut utiliser la bibliothèque WhatsApp non officielle prévue dans le plan de code.
-- Cette connexion est réservée au prototype et comporte un risque de déconnexion ou de bannissement.
-- Utiliser un numéro de test dédié, jamais le numéro personnel.
-- Ne pas présenter le prototype non officiel comme une solution adaptée à un lancement commercial.
-- Le cahier des charges prévoit le passage à WhatsApp Business Platform officielle avant une ouverture publique ou payante.
-- Les fichiers de session WhatsApp ne doivent jamais être ajoutés au dépôt Git.
+- Le canal est un bot Telegram créé avec BotFather, via l'API Bot officielle et gratuite.
+- Le jeton du bot est un secret : variable d'environnement, jamais dans le code ni dans Git. En cas de fuite, le régénérer avec BotFather.
+- Identifier l'élève par son identifiant Telegram interne. Ne pas collecter le numéro de téléphone, le nom ou le pseudo sans décision explicite.
+- Utiliser les boutons intégrés de Telegram pour les choix (matière, chapitre, oui/non). Les messages restent à 8 lignes maximum ; la limite technique de Telegram n'est pas un objectif.
+- Photos d'exercices : les télécharger via l'API, les traiter, puis les supprimer.
+- Mode de réception des messages : choisir selon l'hébergement gratuit utilisé (par exemple interrogation continue en développement, ou webhook si l'hébergement se met en veille), sans coût supplémentaire.
+- WhatsApp n'est plus le canal. Une éventuelle arrivée sur WhatsApp Business Platform ne sera étudiée que sur demande explicite.
 
 ## 13. Sécurité et confidentialité
 
@@ -195,14 +211,14 @@ Ces règles sont obligatoires :
 
 - Ne jamais placer de clé API, mot de passe, jeton ou secret dans le code source.
 - Utiliser des variables d'environnement et fournir uniquement un fichier `.env.example` sans secret réel.
-- Ne jamais envoyer le nom ou le numéro de téléphone de l'élève au modèle de langage.
+- Ne jamais envoyer au modèle de langage le nom, le pseudo, l'identifiant Telegram ou tout autre identifiant de l'élève.
 - Ne collecter que les données nécessaires au fonctionnement du service.
 - Recadrer les photos d'exercices si nécessaire et les supprimer après traitement, conformément au plan.
 - Ne pas conserver inutilement les images ou les conversations.
 - Prévoir la suppression des données d'un élève sur demande.
 - Informer clairement l'élève des données enregistrées ; les autorisations nécessaires pour les élèves mineurs doivent être prises en compte avant l'ouverture.
 - Ne jamais publier de données personnelles dans les journaux, les tests, les captures ou les messages d'erreur.
-- Ajouter les fichiers `.env`, les sessions WhatsApp, les journaux privés et les fichiers temporaires sensibles au `.gitignore`.
+- Ajouter les fichiers `.env`, les journaux privés et les fichiers temporaires sensibles au `.gitignore`.
 
 ## 14. Tests et critères de qualité
 
@@ -218,7 +234,7 @@ Vérifier au minimum :
 - la gestion des erreurs et du mot-clé `erreur` ;
 - l'application du quota ;
 - le coût par exercice ;
-- la réception et l'envoi des messages WhatsApp.
+- la réception et l'envoi des messages Telegram.
 
 Ne pas déclarer une fonctionnalité terminée parce que le code compile seulement. Elle doit être testée dans le parcours réel concerné.
 
@@ -246,7 +262,7 @@ Ne pas mélanger plusieurs phases (architecture, fonctionnalités, design, dépl
 - Privilégier un code lisible, modulaire et adapté à un projet maintenu par une petite équipe.
 - Utiliser des noms explicites et une gestion d'erreurs compréhensible.
 - Éviter la duplication de logique.
-- Valider les entrées provenant de WhatsApp, du modèle et des services externes.
+- Valider les entrées provenant de Telegram, du modèle et des services externes.
 - Gérer les réponses absentes, invalides ou lentes des services externes.
 - Ne pas masquer les erreurs avec des valeurs par défaut trompeuses.
 - Garder les dépendances au minimum et expliquer toute nouvelle dépendance.
