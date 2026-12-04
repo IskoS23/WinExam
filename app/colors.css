@@ -1,0 +1,106 @@
+/*
+ * Palette WinExam — fichier de couleurs unique.
+ * Toutes les couleurs de l'interface passent par ces variables.
+ * Ne pas écrire de couleur en dur dans les composants.
+ */
+
+:root {
+  /* Marque */
+  --color-brand: #f07a00; /* orange ivoirien */
+  --color-brand-ink: #1d1712;
+  --color-brand-accent: #ffd43b; /* jaune fluo */
+  --color-primary: #f07a00;
+  --color-primary-strong: #a84800;
+  --color-primary-soft: #fff0dd;
+  --color-accent: #007a4a; /* vert ivoirien, lisible sur fond clair */
+  --color-accent-bright: #00a86b;
+  --color-accent-soft: #e4f6ec;
+  --color-highlight: #ffd43b;
+  --color-highlight-soft: #fff7cc;
+  --color-on-highlight: #1d1712;
+  --color-on-highlight-contrast: #fffdf8;
+
+  /* Surfaces */
+  --color-bg: #fbf7f0;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #f3ece1;
+  --color-border: #e7ddcf;
+  --color-border-strong: #c8b9a8;
+  --color-panel: #1d1712;
+  --color-panel-border: rgba(255, 255, 255, 0.1);
+  --color-panel-grid: rgba(255, 255, 255, 0.055);
+  --color-on-panel: #fbf7f0;
+  --color-on-panel-muted: #c9bcae;
+  --color-header-bg: rgba(251, 247, 240, 0.84);
+  --color-footer-bg: rgba(243, 236, 225, 0.55);
+  --color-inset-highlight: rgba(255, 255, 255, 0.26);
+
+  /* Texte */
+  --color-text: #1d1712;
+  --color-text-muted: #675c50;
+  --color-text-inverse: #fffdf8;
+  --color-ink: #1d1712;
+
+  /* États */
+  --color-success: #006b42;
+  --color-warning: #8a5200;
+  --color-danger: #b42318;
+  --color-info: #1f5fbf;
+
+  /* Focus */
+  --color-focus: #1f5fbf;
+
+  /* Décor du fond */
+  --color-grid: rgba(29, 23, 18, 0.07);
+  --color-curve-1: rgba(240, 122, 0, 0.22);
+  --color-curve-2: rgba(0, 122, 74, 0.16);
+  --color-wash-warm: rgba(240, 122, 0, 0.16);
+  --color-wash-cool: rgba(0, 168, 107, 0.12);
+  --color-shadow: rgba(29, 23, 18, 0.1);
+  --color-shadow-strong: rgba(29, 23, 18, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #ff9b3d;
+    --color-primary-strong: #ffb877;
+    --color-primary-soft: #3a2a17;
+    --color-accent: #5fd99b;
+    --color-accent-bright: #00c07a;
+    --color-accent-soft: #102b20;
+    --color-highlight: #ffd84d;
+    --color-highlight-soft: #332d12;
+    --color-on-highlight-contrast: #1d1712;
+
+    --color-bg: #12100d;
+    --color-surface: #1a1713;
+    --color-surface-muted: #24201a;
+    --color-border: #373029;
+    --color-border-strong: #5a4d40;
+    --color-panel: #0b0907;
+    --color-on-panel: #fbf7f0;
+    --color-on-panel-muted: #c9bcae;
+    --color-header-bg: rgba(18, 16, 13, 0.82);
+    --color-footer-bg: rgba(26, 23, 19, 0.6);
+
+    --color-text: #f7f1e8;
+    --color-text-muted: #b9ad9f;
+    --color-text-inverse: #12100d;
+    --color-ink: #f7f1e8;
+
+    --color-success: #5fd99b;
+    --color-warning: #ffc46b;
+    --color-danger: #ff8a7a;
+    --color-info: #8ab4ff;
+
+    --color-focus: #8ab4ff;
+
+    --color-grid: rgba(247, 241, 232, 0.06);
+    --color-curve-1: rgba(255, 155, 61, 0.2);
+    --color-curve-2: rgba(95, 217, 155, 0.14);
+    --color-wash-warm: rgba(255, 155, 61, 0.12);
+    --color-wash-cool: rgba(95, 217, 155, 0.08);
+    --color-shadow: rgba(0, 0, 0, 0.35);
+    --color-shadow-strong: rgba(0, 0, 0, 0.5);
+  }
+}

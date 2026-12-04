@@ -1,0 +1,27 @@
+{
+  "name": "winexam",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "bot": "node --env-file-if-exists=.env bot/src/index.mjs",
+    "eval:maths": "node --env-file-if-exists=.env bot/evaluation/evaluer-terminale-d.mjs"
+  },
+  "dependencies": {
+    "grammy": "1.48.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

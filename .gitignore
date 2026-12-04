@@ -1,0 +1,32 @@
+# Dépendances
+node_modules/
+bot/node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Secrets locaux
+.env
+.env.*
+!.env.example
+
+# Journaux
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+*.swp
+.vercel/
+
+# Python
+__pycache__/
+*.pyc
+
+# Fichiers TypeScript générés
+*.tsbuildinfo
